@@ -90,6 +90,7 @@
 #include <EnergyPlus/HeatPumpWaterToWaterSimple.hh>
 #include <EnergyPlus/ICEngineElectricGenerator.hh>
 #include <EnergyPlus/IceThermalStorage.hh>
+#include <EnergyPlus/IndoorIceRink.hh>
 #include <EnergyPlus/InputProcessing/InputProcessor.hh>
 #include <EnergyPlus/MicroCHPElectricGenerator.hh>
 #include <EnergyPlus/MicroturbineElectricGenerator.hh>
@@ -1351,6 +1352,11 @@ void GetPlantInput(EnergyPlusData &state)
                     case PlantEquipmentType::SwimmingPool_Indoor: {
                         this_comp.CurOpSchemeType = OpScheme::Demand;
                         this_comp.compPtr = SwimmingPool::SwimmingPoolData::factory(state, CompNames(CompNum));
+                        break;
+                    }
+                    case PlantEquipmentType::IceRink_Indoor: {
+                        this_comp.CurOpSchemeType = OpScheme::Demand;
+                        this_comp.compPtr = IndoorIceRink::IceRinkData::factory(state, CompNames(CompNum));
                         break;
                     }
                     case PlantEquipmentType::PackagedTESCoolingCoil:
@@ -4219,6 +4225,11 @@ void SetupBranchControlTypes(EnergyPlusData &state)
                         this_component.HowLoadServed = DataPlant::HowMet::PassiveCap;
                     } break;
                     case DataPlant::PlantEquipmentType::PlantLoadProfile: { //            = 45  ! demand side component
+                        this_component.FlowCtrl = DataBranchAirLoopPlant::ControlType::Active;
+                        this_component.FlowPriority = DataPlant::LoopFlowStatus::NeedyAndTurnsLoopOn;
+                        this_component.HowLoadServed = DataPlant::HowMet::NoneDemand;
+                    } break;
+                    case DataPlant::PlantEquipmentType::IceRink_Indoor: {
                         this_component.FlowCtrl = DataBranchAirLoopPlant::ControlType::Active;
                         this_component.FlowPriority = DataPlant::LoopFlowStatus::NeedyAndTurnsLoopOn;
                         this_component.HowLoadServed = DataPlant::HowMet::NoneDemand;

@@ -411,6 +411,8 @@ set(SRC
     IceThermalStorage.hh
     IndoorGreen.cc
     IndoorGreen.hh
+    IndoorIceRink.cc
+    IndoorIceRink.hh
     InputProcessing/CsvParser.cc
     InputProcessing/CsvParser.hh
     InputProcessing/DataStorage.hh
